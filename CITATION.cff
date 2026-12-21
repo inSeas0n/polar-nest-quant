@@ -1,0 +1,60 @@
+cff-version: 1.2.0
+message: "If you use PolarNestQuant in academic or engineering work, please cite this software."
+title: "PolarNestQuant: Pure-Init Lean 4.37.0 Verification and Dual-Rail Silicon Engine for Polar Lattice Quantization Goodness and NestQuant Voronoi QA-LDLQ"
+type: software
+version: "1.0.0"
+date-released: "2026-12-21"
+license: MIT
+repository-code: "https://github.com/inSeas0n/polar-nest-quant"
+url: "https://jordanendres.com"
+abstract: >-
+  Pure-Init Lean 4.37.0 (zero Mathlib, zero Classical.choice, 84 theorems,
+  Palomar 5/5 KERNEL_PARANOID) formalization and dual-rail native silicon engine
+  (C++20 AVX-512 and bounded CUDA sm_89 NVRTC with 0-ULP bit-exact cross-ISA parity)
+  unifying Polar Lattice Quantization Goodness (arXiv:2405.04051) and NestQuant
+  2E_8 Voronoi Modulo Codes, QA-LDLQ, and Appendix F Multi-Scale Beta-DP (arXiv:2502.09720).
+# Zenodo Version & Concept DOI identifiers slot reserved for Brief B post-mint backfill.
+authors:
+  - family-names: Endres
+    given-names: Jordan D.
+    email: jdendres93@gmail.com
+    orcid: "https://orcid.org/0009-0007-1081-324X"
+keywords:
+  - lattice-quantization
+  - e8-lattice
+  - polar-lattices
+  - voronoi-codes
+  - llm-quantization
+  - lean4
+  - formal-verification
+  - avx512
+  - cuda
+references:
+  - type: article
+    title: "On the Quantization Goodness of Polar Lattices"
+    authors:
+      - family-names: Liu
+        given-names: Ling
+      - family-names: Lyu
+        given-names: Shanxiang
+      - family-names: Ling
+        given-names: Cong
+      - family-names: Bai
+        given-names: Baoming
+    identifiers:
+      - type: other
+        value: "arXiv:2405.04051"
+  - type: article
+    title: "NestQuant: Nested Lattice Quantization for Matrix Products and LLMs"
+    authors:
+      - family-names: Savkin
+        given-names: Semyon
+      - family-names: Porat
+        given-names: Eitan
+      - family-names: Ordentlich
+        given-names: Or
+      - family-names: Polyanskiy
+        given-names: Yury
+    identifiers:
+      - type: other
+        value: "arXiv:2502.09720"

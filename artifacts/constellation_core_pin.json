@@ -1,0 +1,9 @@
+{
+  "schema_version": "constellation-core-pin-v1",
+  "source_repo": "inSeas0n/constellation-core",
+  "version": "1.1.0",
+  "vendored_path": "lean/Vendor/ConstellationCoreSingle.lean",
+  "loc": 2466,
+  "sha256": "b0d56d27bb430b7f0c67a993888b2a38a86057e965a201764f13cbce04540623",
+  "vendor_excluded_from_owned_tcb": true
+}

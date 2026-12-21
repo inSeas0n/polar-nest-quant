@@ -1,0 +1,24 @@
+# PolarNestQuant v1.0.0
+
+> Pure-Init Lean 4.37.0 formalization (84 theorems, 0 Classical.choice, Palomar 5/5 KERNEL_PARANOID) and dual-rail silicon engine (C++20 AVX-512 + bounded CUDA sm_89 NVRTC) unifying Polar Lattice Quantization Goodness (arXiv:2405.04051) and NestQuant 2E_8 Voronoi Modulo Codes, QA-LDLQ, and Beta-DP (arXiv:2502.09720).
+
+- Repo: https://github.com/inSeas0n/polar-nest-quant
+- Author: Jordan D. Endres (Independent Researcher, ORCID 0009-0007-1081-324X, https://jordanendres.com)
+- License: MIT | Pillar I (geometry/coverings-quantizers) + Pillar II bridge (silicon/llm-runtime-inference)
+
+## Surfaces
+- [README.md](README.md): Overview, verified metrics, Palomar 5/5 receipt, and quickstart.
+- [formalization.yaml](formalization.yaml): Palomar v0.4 theorem index (20 headline claims).
+- [comparator.json](comparator.json): Palomar comparator-v1 hash and 5/5 KERNEL_PARANOID receipt.
+- [lean/PolarNestQuant/E8Voronoi.lean](lean/PolarNestQuant/E8Voronoi.lean): 2E_8 basis G (det=+256), 4*G^-1, Conway-Sloane decoder, Def 4.1 Voronoi codes (26 thms).
+- [lean/PolarNestQuant/QALDLQ.lean](lean/PolarNestQuant/QALDLQ.lean): Lemma 4.2 QA-LDLQ Schur floor, naive-LDLQ dominance, Appendix F beta-DP (20 thms).
+- [lean/PolarNestQuant/PolarConstrD.lean](lean/PolarNestQuant/PolarConstrD.lean): Construction-D carry closure, log2-det = 2N-(k0+k1), Arikan polarization (20 thms).
+- [lean/PolarNestQuant/QuantGoodness.lean](lean/PolarNestQuant/QuantGoodness.lean): Exact NSM hierarchy (5855/100000 < 929/12960 < G(D_4) < 1/12) & Theorem 4 dominance (18 thms).
+- [native/e8_voronoi_avx512.cpp](native/e8_voronoi_avx512.cpp): Zero-FMA C++20 AVX-512F + scalar fallback (6.60x SoA speedup, 0-ULP).
+- [native/e8_voronoi_sm89.cu](native/e8_voronoi_sm89.cu): Zero-header CUDA sm_89 NVRTC fused GEMV (155.7x speedup, 0 B local spill).
+- [artifacts/golden_vectors.json](artifacts/golden_vectors.json): 31 Lean-emitted golden vectors verified bit-exact across 4 backends.
+- [artifacts/silicon_parity_receipt.json](artifacts/silicon_parity_receipt.json): 4-backend parity and throughput receipt.
+- [artifacts/benchmark_receipt.json](artifacts/benchmark_receipt.json): Empirical n=5 NSM, Polar Construction-D (N=8..256), and QA-LDLQ receipts.
+
+## Disclaimer
+Independent personal research by Jordan D. Endres; not affiliated with Google LLC, Google DeepMind, Alphabet Inc., NVIDIA Corporation, AMD, or Springer Nature / Nature Portfolio.

@@ -1,0 +1,128 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  lean-palomar:
+    name: Lean 4.37.0 & Palomar Kernel Checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify LF line endings and SHA256SUMS.txt
+        run: |
+          python3 - <<'PY'
+          import pathlib, subprocess
+          tracked = subprocess.check_output(["git", "ls-files"], text=True).splitlines()
+          bad = [p for p in tracked if pathlib.Path(p).is_file() and b"\r\n" in pathlib.Path(p).read_bytes()]
+          assert not bad, f"CRLF found in tracked files: {bad}"
+          print(f"LF hygiene verified across {len(tracked)} tracked files.")
+          PY
+          sha256sum -c SHA256SUMS.txt
+
+      - name: Verify vendored ConstellationCoreSingle.lean SHA-256 and LOC
+        run: |
+          echo "b0d56d27bb430b7f0c67a993888b2a38a86057e965a201764f13cbce04540623  lean/Vendor/ConstellationCoreSingle.lean" | sha256sum -c -
+          LOC=$(wc -l < lean/Vendor/ConstellationCoreSingle.lean)
+          test "$LOC" -eq 2466
+
+      - name: Install elan and Lean 4.37.0
+        env:
+          ELAN_NO_UPDATE: "1"
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.37.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build Lean tower, Challenge, VerifyAxioms, Golden Vectors, and 10 Negative Refutations
+        env:
+          ELAN_NO_UPDATE: "1"
+        working-directory: lean
+        run: |
+          lake build
+          lake env lean -D warningAsError=true -D warn.sorry=true Challenge.lean
+          AXIOM_OUT=$(lake env lean -D warningAsError=true -D warn.sorry=true VerifyAxioms.lean)
+          echo "$AXIOM_OUT"
+          if echo "$AXIOM_OUT" | grep -E "Classical\.choice|sorryAx|Lean\.ofReduceBool|Lean\.trustCompiler"; then
+            echo "Forbidden axiom detected!"
+            exit 1
+          fi
+          lake env lean -D warningAsError=true -D warn.sorry=true EmitGoldenVectors.lean
+          cd ..
+          git diff --exit-code artifacts/golden_vectors.json
+          sha256sum -c artifacts/golden_vectors.json.sha256
+          cd lean
+          COUNT=0
+          for neg in neg/neg_*.lean; do
+            if lake env lean -D warningAsError=true -D warn.sorry=true "$neg" 2>/dev/null; then
+              echo "ERROR: negative refutation unexpectedly passed: $neg"
+              exit 1
+            fi
+            COUNT=$((COUNT + 1))
+          done
+          echo "Verified $COUNT/10 negative refutations failed cleanly."
+          test "$COUNT" -ge 10
+
+  native-cpp:
+    name: Native C++20 Shared Library & Golden Parity
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build C++20 library and CLI (zero-FMA, portable runtime CPUID dispatch)
+        run: |
+          mkdir -p native/build
+          g++ -O3 -std=c++20 -ffp-contract=off -fPIC -shared -Wall -Wextra -Werror \
+            native/e8_voronoi_avx512.cpp -o native/build/e8_voronoi_avx512.so
+          g++ -O3 -std=c++20 -ffp-contract=off -Wall -Wextra -Werror -DPNQ_BUILD_CLI \
+            native/e8_voronoi_avx512.cpp -o native/build/e8_voronoi_avx512_cli
+          ./native/build/e8_voronoi_avx512_cli
+
+      - name: Verify C++20 vs Lean 4.37.0 golden vectors
+        env:
+          CUDA_VISIBLE_DEVICES: "-1"
+        run: |
+          python -m pip install --upgrade pip
+          pip install --no-deps -e .
+          pip install numpy scipy
+          python -m polarnestquant.cli verify-golden --golden artifacts/golden_vectors.json
+
+  python-fast-cpu:
+    name: Python Fast CPU (ruff, pytest, Z3, Dual-TCB, Zero-PII)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository (full history for git-log PII scan)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install CPU-only dependencies (zero CUDA/PyTorch)
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Lint and run full pytest + Z3 + hygiene suite
+        env:
+          CUDA_VISIBLE_DEVICES: "-1"
+          PYTHONUTF8: "1"
+        run: |
+          ruff check .
+          pytest -q

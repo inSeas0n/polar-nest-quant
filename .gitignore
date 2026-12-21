@@ -1,0 +1,33 @@
+# Lean / Lake build outputs
+lean/.lake/
+.lake/
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.venv/
+*.egg-info/
+dist/
+build/
+
+# Native build outputs
+native/build/
+*.dll
+*.so
+*.dylib
+*.obj
+*.o
+*.lib
+*.exp
+*.exe
+*.pdb
+*.ilk
+*.out
+
+# Local scratch / staging
+out/
+.tmp/
+*.tmp

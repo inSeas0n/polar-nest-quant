@@ -1,0 +1,46 @@
+{
+  "title": "PolarNestQuant: Pure-Init Lean 4.37.0 Verification and Dual-Rail Silicon Engine for Polar Lattice Quantization Goodness and NestQuant Voronoi QA-LDLQ",
+  "version": "1.0.0",
+  "upload_type": "software",
+  "license": "MIT",
+  "description": "Pure-Init Lean 4.37.0 (zero Mathlib, zero Classical.choice, 84 owned theorems, Palomar 5/5 KERNEL_PARANOID) formalization and dual-rail native silicon engine (C++20 AVX-512 and bounded CUDA sm_89 NVRTC with 0-ULP bit-exact parity across 31 Lean golden vectors) unifying Polar Lattice Quantization Goodness (arXiv:2405.04051) and NestQuant 2E_8 Voronoi Modulo Codes, Lemma 4.2 QA-LDLQ, and Appendix F Multi-Scale Beta-DP (arXiv:2502.09720). Independent personal research by Jordan D. Endres; not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, Alphabet Inc., NVIDIA Corporation, AMD, or Springer Nature / Nature Portfolio.",
+  "creators": [
+    {
+      "name": "Endres, Jordan D.",
+      "orcid": "0009-0007-1081-324X"
+    }
+  ],
+  "keywords": [
+    "lattice-quantization",
+    "e8-lattice",
+    "polar-lattices",
+    "voronoi-codes",
+    "llm-quantization",
+    "lean4",
+    "formal-verification",
+    "avx512",
+    "cuda"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/inSeas0n/polar-nest-quant",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://jordanendres.com",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "arXiv:2405.04051",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2502.09720",
+      "relation": "references",
+      "scheme": "arxiv"
+    }
+  ]
+}

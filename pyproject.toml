@@ -1,0 +1,55 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "polarnestquant"
+version = "1.0.0"
+description = "Polar Lattice Quantization Goodness + NestQuant Voronoi Modulo Codes & QA-LDLQ with Pure-Init Lean 4.37.0 Proofs and Dual-Rail Native Silicon"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+authors = [
+  { name = "Jordan D. Endres", email = "jdendres93@gmail.com" },
+]
+keywords = [
+  "lattice-quantization",
+  "e8-lattice",
+  "polar-lattices",
+  "nestquant",
+  "qa-ldlq",
+  "llm-quantization",
+  "lean4",
+  "formal-verification",
+  "avx512",
+  "cuda",
+]
+dependencies = [
+  "numpy>=2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3",
+  "ruff>=0.11",
+  "z3-solver>=4.13.0",
+  "scipy>=1.14",
+  "pyyaml>=6.0",
+]
+
+[project.scripts]
+polarnestquant = "polarnestquant.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/polarnestquant"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]

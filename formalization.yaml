@@ -1,0 +1,211 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "PolarNestQuant v1.0.0: Polar Lattice Quantization Goodness + NestQuant Voronoi Codes & QA-LDLQ"
+  description: >-
+    Unified 4-module Pure-Init Lean 4 (v4.37.0, 0 Mathlib, 0 Classical.choice, 0 sorryAx,
+    0 native_decide, 0 Lean.ofReduceBool, 0 Lean.trustCompiler, 0 grind; axioms strictly <=
+    {propext, Quot.sound}) formalization and dual-rail native silicon engine (C++20 AVX-512
+    + bounded RTX sm_89 NVRTC) uniting NestQuant (arXiv:2502.09720) and Polar Lattice
+    Quantization Goodness (arXiv:2405.04051). Contains 84 owned Pure-Init theorems across
+    E8Voronoi (26), QALDLQ (20), PolarConstrD (20), and QuantGoodness (18), paired with 10
+    individual failing kernel refutations (lean/neg/neg_01..neg_10.lean), 31 executable
+    Lean-to-Python/AVX-512/sm_89 golden vectors (artifacts/golden_vectors.json), Z3 5.5.0
+    property checks, and 5-kernel Palomar KERNEL_PARANOID verification.
+  authors:
+    - "Jordan D. Endres"
+  responsible_maintainers:
+    - "Jordan D. Endres"
+  license: "MIT"
+
+classification:
+  arxiv:
+    - "cs.IT"
+    - "cs.LG"
+    - "cs.LO"
+    - "math.MG"
+  msc2020:
+    - "11H31"
+    - "94A34"
+    - "68V15"
+    - "94B60"
+
+sources:
+  - title: "PolarNestQuant v1.0.0: Polar Lattice Quantization Goodness and NestQuant Voronoi Modulo Codes"
+    authors:
+      - "Jordan D. Endres"
+    id: "https://github.com/inSeas0n/polar-nest-quant"
+    type: "software"
+    location: "https://github.com/inSeas0n/polar-nest-quant"
+    relationship: "original"
+    note: "Primary open-source repository (MIT license); Zenodo v1.0.0 archival DOI minted upon release."
+  - title: "On the Quantization Goodness of Polar Lattices"
+    authors:
+      - "Ling Liu"
+      - "Shanxiang Lyu"
+      - "Cong Ling"
+      - "Baoming Bai"
+    id: "arXiv:2405.04051"
+    type: "preprint"
+    location: "https://arxiv.org/abs/2405.04051"
+    relationship: "source"
+    note: "Primary theoretical grounding for binary partition chains, Construction-D carry closure, Arikan channel polarization, and Theorem 4 finite-blocklength NSM goodness."
+  - title: "NestQuant: Nested Lattice Quantization for Matrix Products and LLMs"
+    authors:
+      - "Semyon Savkin"
+      - "Eitan Porat"
+      - "Or Ordentlich"
+      - "Yury Polyanskiy"
+    id: "arXiv:2502.09720"
+    type: "preprint"
+    location: "https://arxiv.org/abs/2502.09720"
+    relationship: "source"
+    note: "Primary theoretical grounding for Definition 4.1 Voronoi modulo codes, Lemma 4.2 QA-LDLQ, Appendix E 2E_8 generator G, and Appendix F multi-scale beta-union DP."
+
+related_formalizations:
+  - id: "https://github.com/pmhayden/passive-quantum-memory"
+    relationship: "other"
+    note: >-
+      Structural alignment with the Palomar minimal-import Challenge.lean, formalization.yaml
+      (v0.4), and comparator.json verification convention (arXiv:2611.21749); mathematically
+      independent Pure-Init Lean 4.37.0 formalization of lattice quantizers and polar codes.
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4 Neon xHigh"
+      framework: "Antigravity"
+      tool_setup: "Pure-Init Lean 4.37.0 Lake build, #guard_msgs zero-Choice axiom pinning, 10/10 kernel refutations, 31 differential golden vectors, Z3 5.5.0 proofs, and 5-kernel Palomar KERNEL_PARANOID replay"
+      cost:
+        hardware: "CPU-only Lean 4.37.0 verification (0 B GPU); bounded RTX 4070 Ti SUPER sm_89 NVRTC parity receipt"
+  notes: >-
+    Research direction, formalization design, and verification gates were directed and reviewed
+    by Jordan D. Endres with AI assistance from Gemini 4 Neon xHigh; all 84 Pure-Init Lean 4.37.0
+    theorems, 10 failing negative refutations, 31 golden vectors, Z3 5.5.0 checks, AVX-512 and
+    sm_89 parity checks, and independent 5-kernel replays were machine-checked. Affiliation
+    Disclaimer: This work is independent research by Jordan D. Endres and is not affiliated with,
+    endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, Alphabet
+    Inc., NVIDIA Corporation, AMD, or Springer Nature / Nature Portfolio.
+
+status:
+  scope: >-
+    Covers 84 owned Pure-Init Lean 4.37.0 theorems (0 Classical.choice, axioms <= {propext,
+    Quot.sound}) across E8Voronoi (26), QALDLQ (20), PolarConstrD (20), and QuantGoodness (18),
+    unified by PolarNestQuant.lean, restated and #guard_msgs-pinned across 20 headline theorems
+    in Challenge.lean, exhaustively audited in VerifyAxioms.lean, paired with 31 golden vectors
+    in artifacts/golden_vectors.json and 10 failing refutations in lean/neg/neg_01..neg_10.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+  axioms_allowed:
+    - "propext"
+    - "Quot.sound"
+  lean_toolchain: "leanprover/lean4:v4.37.0"
+  lake_dir: "lean"
+  challenge_file: "lean/Challenge.lean"
+  verification_command: "cd lean && lake build && lake env lean -D warningAsError=true -D warn.sorry=true VerifyAxioms.lean && lake env lean -D warningAsError=true -D warn.sorry=true Challenge.lean"
+  main_results:
+    - declaration: "PolarNestQuant.E8Voronoi.matG_mul_ginv4_right"
+      file: "lean/PolarNestQuant/E8Voronoi.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "PolarNestQuant.E8Voronoi.matG_det_eq_256"
+      file: "lean/PolarNestQuant/E8Voronoi.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "PolarNestQuant.E8Voronoi.is2E8_normSq_mod8"
+      file: "lean/PolarNestQuant/E8Voronoi.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "PolarNestQuant.E8Voronoi.decode2E8_optimal"
+      file: "lean/PolarNestQuant/E8Voronoi.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "PolarNestQuant.E8Voronoi.voronoi_interior_exact_recovery"
+      file: "lean/PolarNestQuant/E8Voronoi.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "PolarNestQuant.QALDLQ.lemma42_completion_of_square"
+      file: "lean/PolarNestQuant/QALDLQ.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "PolarNestQuant.QALDLQ.qa_ldlq_strictly_dominates_naive"
+      file: "lean/PolarNestQuant/QALDLQ.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "PolarNestQuant.QALDLQ.qa_shrink_rat_attains_schur"
+      file: "lean/PolarNestQuant/QALDLQ.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "PolarNestQuant.QALDLQ.beta_granular_inner_strictly_wins"
+      file: "lean/PolarNestQuant/QALDLQ.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "PolarNestQuant.QALDLQ.betaDP_le_any_valid_partition"
+      file: "lean/PolarNestQuant/QALDLQ.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "PolarNestQuant.PolarConstrD.binary_add_carry_law"
+      file: "lean/PolarNestQuant/PolarConstrD.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "PolarNestQuant.PolarConstrD.constrD_add_closed"
+      file: "lean/PolarNestQuant/PolarConstrD.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "PolarNestQuant.PolarConstrD.log2Det_ge_nested_lower"
+      file: "lean/PolarNestQuant/PolarConstrD.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "PolarNestQuant.PolarConstrD.arikan_capacity_strict_upgrade"
+      file: "lean/PolarNestQuant/PolarConstrD.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "PolarNestQuant.PolarConstrD.bhattacharyya_plus_strict_decay"
+      file: "lean/PolarNestQuant/PolarConstrD.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "PolarNestQuant.QuantGoodness.nsm_complete_strict_chain"
+      file: "lean/PolarNestQuant/QuantGoodness.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "PolarNestQuant.QuantGoodness.e8_mse_reduction_ge_13pct"
+      file: "lean/PolarNestQuant/QuantGoodness.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "PolarNestQuant.QuantGoodness.gD4_dedekind_lower_cut"
+      file: "lean/PolarNestQuant/QuantGoodness.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "PolarNestQuant.QuantGoodness.thm4_polar_dominates_e8"
+      file: "lean/PolarNestQuant/QuantGoodness.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "PolarNestQuant.QuantGoodness.thm4_finite_blocklength_overhead_beats_e8"
+      file: "lean/PolarNestQuant/QuantGoodness.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"

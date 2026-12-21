@@ -1,0 +1,80 @@
+{
+  "schema_version": "polar-nest-quant-silicon-parity-v1",
+  "golden_vectors_sha256": "1307b0033f6a1be07873b6d3a7e2236244b6e4174f36d2ef8f02a2fa33c1e337",
+  "vector_count": 31,
+  "all_backends_bit_exact": true,
+  "backends": {
+    "lean4": {
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "vector_count": 31
+    },
+    "python_numpy": {
+      "mismatch_count": 0,
+      "mismatches": []
+    },
+    "cpp20_avx512": {
+      "available": true,
+      "compiled_avx512f": true,
+      "cpu_avx512f": true,
+      "mismatch_count": 0,
+      "mismatches": []
+    },
+    "cuda_sm89_nvrtc": {
+      "enabled_requested": true,
+      "available": true,
+      "fallback_reason": null,
+      "device_name": "NVIDIA GeForce RTX 4070 Ti SUPER",
+      "compute_capability": "8.9",
+      "local_size_bytes": {
+        "pnq_sm89_eval_golden": 0,
+        "pnq_sm89_voronoi_dequant_gemv": 0
+      },
+      "num_regs": {
+        "pnq_sm89_eval_golden": 124,
+        "pnq_sm89_voronoi_dequant_gemv": 45
+      },
+      "mismatch_count": 0,
+      "mismatches": []
+    }
+  },
+  "gemv_cross_isa_parity": {
+    "m_rows": 64,
+    "k_blocks": 16,
+    "q": 8,
+    "cpp_scalar_vs_numpy_bit_exact": true,
+    "cpp_avx512_vs_numpy_bit_exact": true,
+    "cpp_avx512_soa_vs_numpy_bit_exact": true,
+    "used_avx512": true,
+    "used_avx512_soa": true,
+    "sm89_vs_numpy_bit_exact": true
+  },
+  "throughput": {
+    "shape": [
+      4096,
+      1024
+    ],
+    "q": 8,
+    "total_weights": 4194304,
+    "scalar_median_ms": 26.308299995434936,
+    "avx512_gather_median_ms": 5.487599999469239,
+    "avx512_soa_median_ms": 3.987500000221189,
+    "avx512_gather_speedup_vs_scalar": 4.794135869593169,
+    "avx512_soa_speedup_vs_scalar": 6.59769278845783,
+    "avx512_soa_gweights_per_sec": 1.051863072041966,
+    "bench_avx512_soa_vs_scalar_bit_exact": true,
+    "sm89_median_ms": 0.16896000504493713,
+    "sm89_speedup_vs_scalar": 155.70726331617888,
+    "sm89_gweights_per_sec": 24.824241683021196,
+    "bench_sm89_vs_scalar_bit_exact": true
+  },
+  "ollama_telemetry": {
+    "total_size_vram_bytes": 0,
+    "size_vram_zero": true,
+    "models": [
+      {
+        "name": "embeddinggemma-2:latest",
+        "size_vram": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "schema_version": "palomar-comparator-v1",
+  "challenge_module": "Challenge",
+  "solution_module": "PolarNestQuant",
+  "theorem_names": [
+    "PolarNestQuant.E8Voronoi.matG_mul_ginv4_right",
+    "PolarNestQuant.E8Voronoi.matG_det_eq_256",
+    "PolarNestQuant.E8Voronoi.is2E8_normSq_mod8",
+    "PolarNestQuant.E8Voronoi.decode2E8_optimal",
+    "PolarNestQuant.E8Voronoi.voronoi_interior_exact_recovery",
+    "PolarNestQuant.QALDLQ.lemma42_completion_of_square",
+    "PolarNestQuant.QALDLQ.qa_ldlq_strictly_dominates_naive",
+    "PolarNestQuant.QALDLQ.qa_shrink_rat_attains_schur",
+    "PolarNestQuant.QALDLQ.beta_granular_inner_strictly_wins",
+    "PolarNestQuant.QALDLQ.betaDP_le_any_valid_partition",
+    "PolarNestQuant.PolarConstrD.binary_add_carry_law",
+    "PolarNestQuant.PolarConstrD.constrD_add_closed",
+    "PolarNestQuant.PolarConstrD.log2Det_ge_nested_lower",
+    "PolarNestQuant.PolarConstrD.arikan_capacity_strict_upgrade",
+    "PolarNestQuant.PolarConstrD.bhattacharyya_plus_strict_decay",
+    "PolarNestQuant.QuantGoodness.nsm_complete_strict_chain",
+    "PolarNestQuant.QuantGoodness.e8_mse_reduction_ge_13pct",
+    "PolarNestQuant.QuantGoodness.gD4_dedekind_lower_cut",
+    "PolarNestQuant.QuantGoodness.thm4_polar_dominates_e8",
+    "PolarNestQuant.QuantGoodness.thm4_finite_blocklength_overhead_beats_e8"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true,
+  "lake_dir": "lean",
+  "lean_toolchain": "leanprover/lean4:v4.37.0",
+  "challenge_file": "lean/Challenge.lean",
+  "comparator_hash": "85e00523302600df4a693e0d7fabd8b3fa25783d74b22bc8c85881b2e864e62f",
+  "file_sha256": {
+    "lean/Challenge.lean": "7c1661fda093c71666e55fd52b68411c62de1f8e0304c5094bf92eb763a3d291",
+    "lean/PolarNestQuant.lean": "3956f992a6f5d869587e0d16a7e681421f8c02ed917f3bc3ec7593a6b8caca88",
+    "lean/PolarNestQuant/E8Voronoi.lean": "0bc19c0e1a1b69b0705917f8156586be02b00535381f484ad980383d9a5e3db2",
+    "lean/PolarNestQuant/QALDLQ.lean": "7d9c0bc0f3102a1b9b45f72f1b901f47ae8a5322948b93f461b2665f17c243a5",
+    "lean/PolarNestQuant/PolarConstrD.lean": "0d51337402174e3bf23d531b81814ce553d0a9f6c9267eae96a5cddc548865d5",
+    "lean/PolarNestQuant/QuantGoodness.lean": "8717da8707fa9c8545646fdd8479b9b8452ee4df8e003eb00450d5437ee2f801",
+    "lean/Vendor/ConstellationCoreSingle.lean": "b0d56d27bb430b7f0c67a993888b2a38a86057e965a201764f13cbce04540623",
+    "lean/VerifyAxioms.lean": "45c9a21233bab54a986f242cc11216e506206eb052f7e9c90246eb75e29d50de",
+    "lean/EmitGoldenVectors.lean": "779c25d59c9adb6b58d1a60a85b929e2d4db18569d8f213d284c9cbd6373d3f2",
+    "lean/lean-toolchain": "32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e",
+    "lean/lakefile.toml": "1e88267da8b9ced7195ed88a6eaa6d96432990a490f774dda0f3eb5a7596fdfb",
+    "lean/lake-manifest.json": "26758f987aa53765a0d67a8330246bbf733a70b5471d0a671b037cfb02b65684"
+  },
+  "paranoid_kernel_receipt": {
+    "lean_check_level": "KERNEL_PARANOID",
+    "kernels_passed": [
+      "con-leche",
+      "con-ron",
+      "lean-kernel-challenge",
+      "leanchecker-paranoid",
+      "nanoda_bin"
+    ],
+    "kernels_skipped": [
+      "lean4lean:incompatible_olean_header_v4.37.0"
+    ],
+    "paranoid_theorems_checked": 20,
+    "note": "Unified 4-module Pure-Init Lean 4.37.0 tower (84 owned theorems: 26 E8Voronoi + 20 QALDLQ + 20 PolarConstrD + 18 QuantGoodness; 0 Mathlib, 0 Classical.choice, 0 sorryAx, 0 native_decide, 0 Lean.ofReduceBool, 0 grind; axioms <= {propext, Quot.sound}); 20 headline theorems replay cleanly across 5/5 independent kernels (lean-kernel-challenge, leanchecker-paranoid, nanoda_bin, con-leche, con-ron).",
+    "verify_command": "agy-verify publish-audit --repo polar-nest-quant --site-root \"\" --paranoid --palomar-ready --pretty"
+  }
+}

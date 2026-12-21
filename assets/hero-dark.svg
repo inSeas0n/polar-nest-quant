@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="412" viewBox="0 0 900 412" role="img" aria-label="PolarNestQuant v1.0.0 — Pure-Init Lean 4.37.0 and Dual-Rail Silicon Engine">
+  <defs>
+    <clipPath id="pnq-d-clip">
+      <rect x="1" y="1" width="898" height="410" rx="18"/>
+    </clipPath>
+    <linearGradient id="pnq-d-bar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4D9EFF"/>
+      <stop offset="35%" stop-color="#34D399"/>
+      <stop offset="70%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#A78BFA"/>
+    </linearGradient>
+    <style>
+      .t-title { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Inter, sans-serif; font-size: 36px; font-weight: 700; fill: #F8FAFC; }
+      .t-sub   { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Inter, sans-serif; font-size: 15.5px; font-weight: 500; fill: #C2C9D6; }
+      .t-pill  { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Inter, sans-serif; font-size: 13.5px; font-weight: 600; fill: #93C5FD; }
+      .t-kpi   { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Inter, sans-serif; font-size: 23px; font-weight: 700; fill: #F8FAFC; }
+      .t-lbl   { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Inter, sans-serif; font-size: 14px; font-weight: 600; fill: #C2C9D6; }
+      .t-cap   { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Inter, sans-serif; font-size: 14px; font-weight: 400; fill: #9CA6B8; }
+    </style>
+  </defs>
+  <g clip-path="url(#pnq-d-clip)">
+    <rect x="1" y="1" width="898" height="410" rx="18" fill="#0D1117"/>
+    <rect x="1" y="1" width="898" height="5" fill="url(#pnq-d-bar)"/>
+  </g>
+  <rect x="1" y="1" width="898" height="410" rx="18" fill="none" stroke="#30363D" stroke-width="1.5"/>
+
+  <rect x="34" y="28" width="234" height="28" rx="14" fill="#172554" stroke="#2563EB" stroke-width="1"/>
+  <text x="151" y="47" text-anchor="middle" class="t-pill">PALOMAR 5/5 · KERNEL PARANOID</text>
+
+  <text x="34" y="96" class="t-title">PolarNestQuant v1.0.0</text>
+  <text x="34" y="124" class="t-sub">Polar Lattice Quantization Goodness (arXiv:2405.04051) + NestQuant 2E<tspan baseline-shift="sub" font-size="72%">8</tspan> Voronoi QA-LDLQ (arXiv:2502.09720)</text>
+
+  <!-- Tile 1: Formal Verification -->
+  <rect x="34" y="148" width="404" height="108" rx="14" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+  <rect x="34" y="148" width="5" height="108" rx="2.5" fill="#4D9EFF"/>
+  <text x="56" y="176" class="t-lbl">PURE-INIT LEAN 4.37.0 TOWER</text>
+  <text x="56" y="208" class="t-kpi">84 Theorems · 0 Choice</text>
+  <text x="56" y="236" class="t-cap">Axioms &lt;= {propext, Quot.sound} · 10/10 Neg Refutations</text>
+
+  <!-- Tile 2: 4-Backend Parity -->
+  <rect x="462" y="148" width="404" height="108" rx="14" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+  <rect x="462" y="148" width="5" height="108" rx="2.5" fill="#34D399"/>
+  <text x="484" y="176" class="t-lbl">CROSS-ISA DIFFERENTIAL PARITY</text>
+  <text x="484" y="208" class="t-kpi">31/31 Vectors · 0-ULP GEMV</text>
+  <text x="484" y="236" class="t-cap">Lean 4 · Python/NumPy · C++20 AVX-512 · CUDA sm_89</text>
+
+  <!-- Tile 3: Native Silicon Speedups -->
+  <rect x="34" y="274" width="404" height="108" rx="14" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+  <rect x="34" y="274" width="5" height="108" rx="2.5" fill="#FBBF24"/>
+  <text x="56" y="302" class="t-lbl">FUSED 2E<tspan baseline-shift="sub" font-size="72%">8</tspan> VORONOI DEQUANT-GEMV</text>
+  <text x="56" y="334" class="t-kpi">6.60x AVX-512 · 155.7x sm_89</text>
+  <text x="56" y="362" class="t-cap">1.05 Gwt/s Zen 5 · 24.82 Gwt/s RTX · 0 B Local Spill</text>
+
+  <!-- Tile 4: Quantization Goodness -->
+  <rect x="462" y="274" width="404" height="108" rx="14" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+  <rect x="462" y="274" width="5" height="108" rx="2.5" fill="#A78BFA"/>
+  <text x="484" y="302" class="t-lbl">EXACT NSM &amp; LEMMA 4.2 QA-LDLQ</text>
+  <text x="484" y="334" class="t-kpi">G(E<tspan baseline-shift="sub" font-size="72%">8</tspan>) = 929/12960 &lt; 1/12</text>
+  <text x="484" y="362" class="t-cap">Polar Constr-D N=8..256 &lt; G(Z) · QA-LDLQ 15/15 Wins</text>
+</svg>

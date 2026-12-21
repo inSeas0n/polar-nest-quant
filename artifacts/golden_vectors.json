@@ -1,0 +1,334 @@
+{
+  "schema_version": "polar-nest-quant-golden-v1",
+  "lean_toolchain": "leanprover/lean4:v4.37.0",
+  "vector_count": 31,
+  "vectors": [
+    {
+      "name": "e8_basis_odd_coset",
+      "kind": "e8_basis_inverse",
+      "v": [1, 0, -1, 1, 0, -1, 1, 0],
+      "x": [1, -1, 1, 3, 1, 3, -1, 1],
+      "rec4": [4, 0, -4, 4, 0, -4, 4, 0],
+      "is_2e8": true,
+      "norm_sq": 24
+    },
+    {
+      "name": "e8_basis_even_coset",
+      "kind": "e8_basis_inverse",
+      "v": [2, -1, 1, 0, -2, 1, 0, 1],
+      "x": [2, 4, -2, 2, 0, 2, 4, 4],
+      "rec4": [8, -4, 4, 0, -8, 4, 0, 4],
+      "is_2e8": true,
+      "norm_sq": 64
+    },
+    {
+      "name": "e8_basis_negative_mix",
+      "kind": "e8_basis_inverse",
+      "v": [-1, 2, -1, -2, 1, 0, -1, 2],
+      "x": [-1, -3, 1, -3, 5, -5, -1, 3],
+      "rec4": [-4, 8, -4, -8, 4, 0, -4, 8],
+      "is_2e8": true,
+      "norm_sq": 80
+    },
+    {
+      "name": "e8_reject_mixed_parity",
+      "kind": "e8_membership_check",
+      "x": [1, 0, 0, 0, 0, 0, 0, 0],
+      "is_2e8": false,
+      "norm_sq": 1
+    },
+    {
+      "name": "e8_reject_bad_sum_mod4",
+      "kind": "e8_membership_check",
+      "x": [2, 0, 0, 0, 0, 0, 0, 0],
+      "is_2e8": false,
+      "norm_sq": 4
+    },
+    {
+      "name": "cs_even_no_flip_s2",
+      "kind": "conway_sloane_decode",
+      "scale": 2,
+      "y": [4, 0, -4, 0, 4, 0, -4, 0],
+      "decoded": [2, 0, -2, 0, 2, 0, -2, 0],
+      "dist_sq_scaled": 0,
+      "is_2e8": true,
+      "idempotent": true
+    },
+    {
+      "name": "cs_even_parity_flip_s4",
+      "kind": "conway_sloane_decode",
+      "scale": 4,
+      "y": [7, 1, 0, 0, 0, 0, 0, 0],
+      "decoded": [0, 0, 0, 0, 0, 0, 0, 0],
+      "dist_sq_scaled": 50,
+      "is_2e8": true,
+      "idempotent": true
+    },
+    {
+      "name": "cs_odd_no_flip_s4",
+      "kind": "conway_sloane_decode",
+      "scale": 4,
+      "y": [5, 5, 3, 5, -3, -5, -3, -3],
+      "decoded": [1, 1, 1, 1, -1, -1, -1, -1],
+      "dist_sq_scaled": 8,
+      "is_2e8": true,
+      "idempotent": true
+    },
+    {
+      "name": "cs_odd_parity_flip_s8",
+      "kind": "conway_sloane_decode",
+      "scale": 8,
+      "y": [9, 9, 9, 9, 9, 9, 9, -2],
+      "decoded": [1, 1, 1, 1, 1, 1, 1, 1],
+      "dist_sq_scaled": 107,
+      "is_2e8": true,
+      "idempotent": true
+    },
+    {
+      "name": "cs_tie_break_lowest_idx_s2",
+      "kind": "conway_sloane_decode",
+      "scale": 2,
+      "y": [2, 2, 2, 0, 0, 0, 0, 0],
+      "decoded": [0, 2, 2, 0, 0, 0, 0, 0],
+      "dist_sq_scaled": 12,
+      "is_2e8": true,
+      "idempotent": true
+    },
+    {
+      "name": "cs_large_scale_s16",
+      "kind": "conway_sloane_decode",
+      "scale": 16,
+      "y": [33, -15, 19, -29, 51, -13, 17, -45],
+      "decoded": [1, -1, 1, -1, 3, -1, 1, -3],
+      "dist_sq_scaled": 496,
+      "is_2e8": true,
+      "idempotent": true
+    },
+    {
+      "name": "voronoi_q2_interior",
+      "kind": "voronoi_modulo",
+      "q": 2,
+      "v": [1, 0, 0, 0, 0, 0, 0, 0],
+      "x": [1, 1, 1, 1, 1, 1, 1, 1],
+      "code": [1, 0, 0, 0, 0, 0, 0, 0],
+      "decoded": [1, 1, 1, 1, 1, 1, 1, 1],
+      "overload": false,
+      "norm_sq": 8
+    },
+    {
+      "name": "voronoi_q3_interior",
+      "kind": "voronoi_modulo",
+      "q": 3,
+      "v": [1, 0, -1, 0, 1, 0, 0, 0],
+      "x": [1, -1, 3, 1, 1, 1, 1, 1],
+      "code": [1, 0, 2, 0, 1, 0, 0, 0],
+      "decoded": [1, -1, 3, 1, 1, 1, 1, 1],
+      "overload": false,
+      "norm_sq": 16
+    },
+    {
+      "name": "voronoi_q4_interior",
+      "kind": "voronoi_modulo",
+      "q": 4,
+      "v": [1, 0, 1, -1, 0, 1, -1, 0],
+      "x": [1, 3, 1, -1, 1, -1, 3, 1],
+      "code": [1, 0, 1, 3, 0, 1, 3, 0],
+      "decoded": [1, 3, 1, -1, 1, -1, 3, 1],
+      "overload": false,
+      "norm_sq": 24
+    },
+    {
+      "name": "voronoi_q4_overload",
+      "kind": "voronoi_modulo",
+      "q": 4,
+      "v": [3, 2, 3, -2, 3, -3, 2, 1],
+      "x": [3, 9, 9, 7, 19, -1, -3, 5],
+      "code": [3, 2, 3, 2, 3, 1, 2, 1],
+      "decoded": [3, 1, 1, -1, 3, -1, -3, -3],
+      "overload": true,
+      "norm_sq": 40
+    },
+    {
+      "name": "voronoi_q8_interior",
+      "kind": "voronoi_modulo",
+      "q": 8,
+      "v": [2, -1, 1, 0, -1, 1, 0, -1],
+      "x": [2, 4, 0, 2, -2, 2, 4, 0],
+      "code": [2, 7, 1, 0, 7, 1, 0, 7],
+      "decoded": [2, 4, 0, 2, -2, 2, 4, 0],
+      "overload": false,
+      "norm_sq": 48
+    },
+    {
+      "name": "voronoi_q16_overload",
+      "kind": "voronoi_modulo",
+      "q": 16,
+      "v": [15, -7, 11, -9, 13, -11, 9, -13],
+      "x": [15, 37, 41, 33, -13, -3, -7, -11],
+      "code": [15, 9, 11, 7, 13, 5, 9, 3],
+      "decoded": [-17, 5, 9, 1, -13, -3, -7, -11],
+      "overload": true,
+      "norm_sq": 744
+    },
+    {
+      "name": "qaldlq_moderate_weight",
+      "kind": "qa_ldlq_schur",
+      "h": 10,
+      "j": 3,
+      "w": 7,
+      "u": 5,
+      "qa_loss_scaled": 1495,
+      "schur_floor_scaled": 1470,
+      "naive_loss_scaled": 1911,
+      "bias_penalty_scaled": 441,
+      "qa_beats_naive": true
+    },
+    {
+      "name": "qaldlq_heavy_tail_outlier",
+      "kind": "qa_ldlq_schur",
+      "h": 12,
+      "j": 4,
+      "w": 25,
+      "u": 18,
+      "qa_loss_scaled": 30144,
+      "schur_floor_scaled": 30000,
+      "naive_loss_scaled": 40000,
+      "bias_penalty_scaled": 10000,
+      "qa_beats_naive": true
+    },
+    {
+      "name": "qaldlq_zero_weight_tie",
+      "kind": "qa_ldlq_schur",
+      "h": 8,
+      "j": 5,
+      "w": 0,
+      "u": 0,
+      "qa_loss_scaled": 0,
+      "schur_floor_scaled": 0,
+      "naive_loss_scaled": 0,
+      "bias_penalty_scaled": 0,
+      "qa_beats_naive": false
+    },
+    {
+      "name": "beta_granular_inner_win",
+      "kind": "beta_union_cost",
+      "b1": 2,
+      "b2": 5,
+      "r": 6,
+      "r_cov": 4,
+      "ov_pen": 100,
+      "c1": 4,
+      "c2": 25,
+      "best_cost": 4
+    },
+    {
+      "name": "beta_overload_outer_cap",
+      "kind": "beta_union_cost",
+      "b1": 2,
+      "b2": 5,
+      "r": 12,
+      "r_cov": 4,
+      "ov_pen": 100,
+      "c1": 104,
+      "c2": 25,
+      "best_cost": 25
+    },
+    {
+      "name": "beta_dp_k1_n6",
+      "kind": "beta_bellman_dp",
+      "k": 1,
+      "n": 6,
+      "dp_cost": 30,
+      "monotone_next": true
+    },
+    {
+      "name": "beta_dp_k2_n8",
+      "kind": "beta_bellman_dp",
+      "k": 2,
+      "n": 8,
+      "dp_cost": 38,
+      "monotone_next": true
+    },
+    {
+      "name": "polar_d_carry_n8",
+      "kind": "polar_constr_d",
+      "x": 3,
+      "y": 7,
+      "sum_bit0": 0,
+      "sum_bit1": 1,
+      "carry": 1,
+      "n_dim": 8,
+      "k0": 1,
+      "k1": 4,
+      "log2_det": 11
+    },
+    {
+      "name": "polar_d_carry_n64",
+      "kind": "polar_constr_d",
+      "x": 5,
+      "y": 11,
+      "sum_bit0": 0,
+      "sum_bit1": 0,
+      "carry": 1,
+      "n_dim": 64,
+      "k0": 12,
+      "k1": 40,
+      "log2_det": 76
+    },
+    {
+      "name": "polar_d_nocarry_n256",
+      "kind": "polar_constr_d",
+      "x": 6,
+      "y": 10,
+      "sum_bit0": 0,
+      "sum_bit1": 0,
+      "carry": 0,
+      "n_dim": 256,
+      "k0": 48,
+      "k1": 168,
+      "log2_det": 296
+    },
+    {
+      "name": "arikan_z_half",
+      "kind": "arikan_bhattacharyya",
+      "z_num": 1,
+      "z_den": 2,
+      "z_plus_num": 1,
+      "z_plus_den": 4,
+      "z_minus_num": 12,
+      "z_minus_den": 16,
+      "plus_strict_decay": true,
+      "minus_lt_one": true
+    },
+    {
+      "name": "arikan_z_three_quarters",
+      "kind": "arikan_bhattacharyya",
+      "z_num": 3,
+      "z_den": 4,
+      "z_plus_num": 9,
+      "z_plus_den": 16,
+      "z_minus_num": 240,
+      "z_minus_den": 256,
+      "plus_strict_decay": true,
+      "minus_lt_one": true
+    },
+    {
+      "name": "nsm_polar_beats_e8",
+      "kind": "nsm_certificate",
+      "g_num": 7026,
+      "g_den": 100000,
+      "hierarchy_ok": true,
+      "beats_e8": true,
+      "beats_z": true
+    },
+    {
+      "name": "nsm_d4_upper_loses_e8",
+      "kind": "nsm_certificate",
+      "g_num": 76604,
+      "g_den": 1000000,
+      "hierarchy_ok": true,
+      "beats_e8": false,
+      "beats_z": true
+    }
+  ]
+}
