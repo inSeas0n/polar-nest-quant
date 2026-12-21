@@ -54,10 +54,10 @@ jobs:
             echo "Forbidden axiom detected!"
             exit 1
           fi
-          lake env lean -D warningAsError=true -D warn.sorry=true EmitGoldenVectors.lean
+          lake env lean -D warningAsError=true -D warn.sorry=true --run EmitGoldenVectors.lean
           cd ..
           git diff --exit-code artifacts/golden_vectors.json
-          sha256sum -c artifacts/golden_vectors.json.sha256
+          (cd artifacts && sha256sum -c golden_vectors.json.sha256)
           cd lean
           COUNT=0
           for neg in neg/neg_*.lean; do

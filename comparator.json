@@ -42,7 +42,7 @@
     "lean/PolarNestQuant/QuantGoodness.lean": "8717da8707fa9c8545646fdd8479b9b8452ee4df8e003eb00450d5437ee2f801",
     "lean/Vendor/ConstellationCoreSingle.lean": "b0d56d27bb430b7f0c67a993888b2a38a86057e965a201764f13cbce04540623",
     "lean/VerifyAxioms.lean": "45c9a21233bab54a986f242cc11216e506206eb052f7e9c90246eb75e29d50de",
-    "lean/EmitGoldenVectors.lean": "779c25d59c9adb6b58d1a60a85b929e2d4db18569d8f213d284c9cbd6373d3f2",
+    "lean/EmitGoldenVectors.lean": "14e8e82b7e322de418810f4c5ba3fd9cbe64a4ead4369fc82d8bebfd7ba7326a",
     "lean/lean-toolchain": "32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e",
     "lean/lakefile.toml": "1e88267da8b9ced7195ed88a6eaa6d96432990a490f774dda0f3eb5a7596fdfb",
     "lean/lake-manifest.json": "26758f987aa53765a0d67a8330246bbf733a70b5471d0a671b037cfb02b65684"

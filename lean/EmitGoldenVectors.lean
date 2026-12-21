@@ -1,6 +1,6 @@
 /-
   EmitGoldenVectors.lean — Differential Refinement Golden Vector Emitter
-  (Pure-Init Lean 4.37.0, 29 executable vectors across all 4 kernel modules).
+  (Pure-Init Lean 4.37.0, 31 executable vectors across all 4 kernel modules).
 
   Run strictly from the `lean/` directory via:
     lake env lean -D warningAsError=true -D warn.sorry=true --run EmitGoldenVectors.lean
