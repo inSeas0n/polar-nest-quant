@@ -7,6 +7,7 @@
 </p>
 
 <p align="center">
+  <a href="https://doi.org/10.5281/zenodo.25500836"><img alt="DOI 10.5281/zenodo.25500836" src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25500836-3085FF?style=flat-square" /></a>
   <a href="formalization.yaml"><img alt="Lean 4.37.0" src="https://img.shields.io/badge/Lean-4.37.0_Pure--Init-1A73E8?style=flat-square" /></a>
   <a href="comparator.json"><img alt="Palomar 5/5" src="https://img.shields.io/badge/Palomar-5%2F5_KERNEL__PARANOID-00C86B?style=flat-square" /></a>
   <a href="artifacts/silicon_parity_receipt.json"><img alt="Cross-ISA Parity" src="https://img.shields.io/badge/Golden_Parity-31%2F31_Bit--Exact-7C3AED?style=flat-square" /></a>

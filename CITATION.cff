@@ -4,6 +4,14 @@ title: "PolarNestQuant: Pure-Init Lean 4.37.0 Verification and Dual-Rail Silicon
 type: software
 version: "1.0.0"
 date-released: "2026-12-21"
+doi: "10.5281/zenodo.25500836"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25500836"
+    description: "Zenodo archival DOI for v1.0.0"
+  - type: doi
+    value: "10.5281/zenodo.25500835"
+    description: "Zenodo concept DOI representing all versions (latest release)"
 license: MIT
 repository-code: "https://github.com/inSeas0n/polar-nest-quant"
 url: "https://jordanendres.com"
@@ -13,7 +21,6 @@ abstract: >-
   (C++20 AVX-512 and bounded CUDA sm_89 NVRTC with 0-ULP bit-exact cross-ISA parity)
   unifying Polar Lattice Quantization Goodness (arXiv:2405.04051) and NestQuant
   2E_8 Voronoi Modulo Codes, QA-LDLQ, and Appendix F Multi-Scale Beta-DP (arXiv:2502.09720).
-# Zenodo Version & Concept DOI identifiers slot reserved for Brief B post-mint backfill.
 authors:
   - family-names: Endres
     given-names: Jordan D.
